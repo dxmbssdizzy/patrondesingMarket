@@ -1,14 +1,11 @@
 package com.transporte.patrones.creacionales.factory;
 
-/**
- * Abstracción de un vehículo de la flota.
- *
- * Es el "Producto" para los patrones Factory Method y Abstract Factory.
- */
+// Un vehiculo de la flota.
+// Es el producto que fabrican el Factory Method y el Abstract Factory.
 public interface Vehiculo {
 
     String descripcion();
 
-    /** Capacidad de carga en kilogramos. */
+    // Cuanto puede cargar, en kilos.
     int capacidadKg();
 }

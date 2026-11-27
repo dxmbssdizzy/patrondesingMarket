@@ -1,12 +1,9 @@
 package com.transporte.patrones.estructurales.flyweight;
 
-/**
- * PATRÓN FLYWEIGHT (Estructural).
- *
- * Flyweight: almacena el estado INTRÍNSECO (compartido) de un modelo de
- * vehículo: marca, modelo y consumo. Muchos vehículos de la flota comparten
- * una misma instancia de este objeto para ahorrar memoria.
- */
+// Flyweight.
+// Guarda la parte que se comparte de un modelo de vehiculo, o sea marca, modelo y
+// consumo. Muchas unidades de la flota apuntan al mismo objeto de estos para
+// no repetir el dato y ahorrar memoria.
 public final class ModeloVehiculo {
 
     private final String marca;

@@ -1,8 +1,6 @@
 package com.transporte.dominio;
 
-/**
- * Catálogo de tipos de vehículo que maneja la empresa.
- */
+// Los tipos de vehiculo que maneja la empresa.
 public enum TipoVehiculo {
     MOTO,
     FURGONETA,

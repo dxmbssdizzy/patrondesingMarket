@@ -3,10 +3,8 @@ package com.transporte.patrones.comportamiento.mediator;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Mediador concreto: retransmite por "radio" el mensaje de un conductor a todos
- * los demás conductores registrados.
- */
+// El mediador concreto, reparte por radio el mensaje de un conductor a todos
+// los demas que esten registrados.
 public final class CentroDespachoRadio implements CentroDespacho {
 
     private final List<Conductor> conductores = new ArrayList<>();
@@ -16,7 +14,7 @@ public final class CentroDespachoRadio implements CentroDespacho {
         conductores.add(conductor);
     }
 
-    /** Conductores registrados (solo lectura), para que la salida los consulte. */
+    // Los conductores registrados, solo para leerlos desde la salida.
     public List<Conductor> conductores() {
         return List.copyOf(conductores);
     }

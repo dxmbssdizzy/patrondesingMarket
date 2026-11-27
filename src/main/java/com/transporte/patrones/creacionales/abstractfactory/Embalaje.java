@@ -1,8 +1,6 @@
 package com.transporte.patrones.creacionales.abstractfactory;
 
-/**
- * Segundo producto de la familia (además del vehículo).
- */
+// El segundo producto de la familia, ademas del vehiculo.
 public interface Embalaje {
     String tipo();
 }

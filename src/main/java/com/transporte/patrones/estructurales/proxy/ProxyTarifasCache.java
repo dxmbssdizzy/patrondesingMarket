@@ -3,13 +3,10 @@ package com.transporte.patrones.estructurales.proxy;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * PATRÓN PROXY (Estructural).
- *
- * Proxy de caché: tiene la misma interfaz que {@link ServicioTarifasReal} y lo
- * sustituye de forma transparente. Guarda resultados ya consultados para evitar
- * repetir la operación costosa. El cliente no nota la diferencia.
- */
+// Proxy.
+// Un proxy de cache, tiene la misma interfaz que el servicio real y lo
+// reemplaza sin que se note. Si una zona ya se consulto, devuelve el valor
+// guardado y no vuelve a llamar al real. Asi nos ahorramos la consulta cara.
 public final class ProxyTarifasCache implements ServicioTarifas {
 
     private final ServicioTarifas servicioReal;
@@ -34,12 +31,12 @@ public final class ProxyTarifasCache implements ServicioTarifas {
         return tarifa;
     }
 
-    /** Veces que hubo que ir al servicio real (consulta costosa). */
+    // Cuantas veces toco ir al servicio real, la consulta cara.
     public int consultasReales() {
         return consultasReales;
     }
 
-    /** Veces que la tarifa se sirvió desde la caché. */
+    // Cuantas veces la tarifa salio de la cache.
     public int consultasEnCache() {
         return consultasEnCache;
     }

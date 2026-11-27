@@ -1,9 +1,7 @@
 package com.transporte.patrones.estructurales.decorator;
 
-/**
- * Decorador base: envuelve un {@link ServicioEnvio} y reenvía las llamadas.
- * Las subclases añaden su costo y descripción al del servicio envuelto.
- */
+// El decorador base, envuelve un ServicioEnvio y le pasa las llamadas.
+// Cada subclase le suma su propio costo y su texto al del servicio que envuelve.
 public abstract class ExtraEnvio implements ServicioEnvio {
 
     protected final ServicioEnvio envuelto;

@@ -3,12 +3,9 @@ package com.transporte.patrones.comportamiento.mediator;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Colega del Mediator. Solo conoce al centro de despacho, no a los demás
- * conductores. Envía mensajes a través del mediador y recibe los que este le pasa.
- *
- * No imprime: guarda los mensajes recibidos para que la capa de salida los muestre.
- */
+// Un conductor, el colega del Mediator. Solo conoce al centro de despacho, no
+// a los otros conductores. Manda mensajes por el centro y recibe los que el
+// centro le pasa. No imprime, guarda lo que recibe para que la salida lo muestre.
 public final class Conductor {
 
     private final String nombre;

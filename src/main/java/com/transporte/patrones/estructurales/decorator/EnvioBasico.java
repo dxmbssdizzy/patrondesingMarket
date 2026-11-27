@@ -1,8 +1,6 @@
 package com.transporte.patrones.estructurales.decorator;
 
-/**
- * Componente concreto sin extras: el servicio de envío básico.
- */
+// El servicio de envio pelado, sin extras.
 public final class EnvioBasico implements ServicioEnvio {
 
     private final double costoBase;

@@ -6,16 +6,13 @@ import com.transporte.patrones.comportamiento.state.EstadoEnvio;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Paquete en tránsito. Esta clase hace de punto de encuentro de tres patrones
- * de comportamiento:
- *
- *  - OBSERVER: es el sujeto observable; notifica a sus observadores en cada
- *    cambio de estado.
- *  - STATE: delega su ciclo de vida (CREADO -> EN_RUTA -> ENTREGADO) en
- *    objetos {@link EstadoEnvio}.
- *  - MEMENTO: es el "Originator" que crea y restaura {@link MementoPaquete}.
- */
+// Paquete en transito. Esta clase es el punto donde se juntan tres patrones de
+// comportamiento.
+//  - Observer. Es el sujeto observable, avisa a sus observadores cada vez que
+//    cambia de estado.
+//  - State. Delega su ciclo de vida, de CREADO a EN_RUTA a ENTREGADO, en objetos
+//    EstadoEnvio.
+//  - Memento. Es el originator que crea y restaura un MementoPaquete.
 public final class Paquete {
 
     private final String numero;
@@ -27,7 +24,7 @@ public final class Paquete {
         this.estado = new EstadoCreado();
     }
 
-    // --- Observer ---
+    // Observer
 
     public void suscribir(ObservadorEnvio observador) {
         observadores.add(observador);
@@ -39,7 +36,7 @@ public final class Paquete {
         }
     }
 
-    // --- State ---
+    // State
 
     public void avanzar() {
         if (estado.esFinal()) {
@@ -53,14 +50,14 @@ public final class Paquete {
         return estado.nombre();
     }
 
-    // --- Memento ---
+    // Memento
 
     public MementoPaquete guardar() {
         return new MementoPaquete(estado);
     }
 
     public void restaurar(MementoPaquete memento) {
-        // Restaura el estado; la presentación la hace la capa de salida.
+        // Restaura el estado. La presentacion la hace la capa de salida.
         this.estado = memento.getEstado();
     }
 

@@ -3,19 +3,14 @@ package com.transporte.patrones.comportamiento.template;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * PATRÓN TEMPLATE METHOD (Comportamiento).
- *
- * Define en {@link #procesar()} el esqueleto fijo del proceso de entrega y deja
- * que las subclases personalicen pasos concretos (recoger, transportar). El
- * método plantilla es final para que no se altere el orden de los pasos.
- */
+// Patron Template Method.
+// En el metodo procesar fijo el esqueleto del proceso de entrega y dejo que las
+// subclases cambien los pasos concretos como recoger o transportar. El metodo
+// plantilla es final para que nadie altere el orden de los pasos.
 public abstract class ProcesoEntrega {
 
-    /**
-     * Método plantilla: fija el orden de los pasos y devuelve lo que hizo cada
-     * uno, para que la capa de salida lo muestre. No imprime.
-     */
+    // Metodo plantilla. Fija el orden de los pasos y devuelve lo que hizo cada
+    // uno para que la capa de salida lo muestre. No imprime.
     public final List<String> procesar() {
         List<String> pasos = new ArrayList<>();
         pasos.add(recoger());
@@ -28,7 +23,7 @@ public abstract class ProcesoEntrega {
 
     protected abstract String transportar();
 
-    /** Paso común a todas las entregas. */
+    // Paso comun a todas las entregas.
     private String confirmar() {
         return "Entrega confirmada y firmada.";
     }

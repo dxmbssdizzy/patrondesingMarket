@@ -1,8 +1,6 @@
 package com.transporte.patrones.comportamiento.visitor;
 
-/**
- * Visitante concreto que calcula el importe de facturación de cada tipo de envío.
- */
+// Visitante concreto que calcula el importe de facturacion de cada tipo de envio.
 public final class VisitanteFacturacion implements VisitanteCobro {
 
     @Override

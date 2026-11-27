@@ -49,14 +49,10 @@ import com.transporte.patrones.comportamiento.visitor.EnvioLocal;
 import com.transporte.patrones.comportamiento.visitor.VisitanteFacturacion;
 import java.util.List;
 
-/**
- * Responsabilidad única: LÓGICA CENTRAL.
- *
- * El Cliente orquesta el escenario de negocio usando los patrones de diseño.
- * Obtiene todos sus datos de {@link Entrada} y envía todo lo que hay que mostrar
- * a {@link Salida}. No lee ni imprime por su cuenta: así la lógica queda separada
- * de la entrada y la salida (principio de responsabilidad única).
- */
+// El Cliente es el que lleva la logica del programa.
+// Usa los patrones para simular el envio y va pidiendo los datos a Entrada
+// y mandando a Salida lo que hay que mostrar. Asi la logica no se mezcla
+// con la entrada ni con la salida, cada cosa en su sitio.
 public final class Cliente {
 
     private final Entrada entrada;
@@ -67,7 +63,7 @@ public final class Cliente {
         this.salida = salida;
     }
 
-    /** Punto de arranque de la lógica, invocado por Main. */
+    // Aqui arranca todo. Main llama a este metodo.
     public void ejecutar() {
         ConfiguracionEmpresa config = ConfiguracionEmpresa.getInstancia();
         salida.titulo(config.getNombreEmpresa() + " — Simulación de un envío");
@@ -88,12 +84,12 @@ public final class Cliente {
         Ubicacion bodega = entrada.bodegaCentral();
         Ubicacion cliente = entrada.casaCliente();
 
-        // SINGLETON: una única configuración compartida en todo el programa.
+        // Singleton. La config de la empresa es la misma en todo el programa.
         ConfiguracionEmpresa config = ConfiguracionEmpresa.getInstancia();
         salida.patron("Singleton", "Empresa: " + config.getNombreEmpresa()
                 + " | Moneda: " + config.getMoneda());
 
-        // BUILDER: se arma una orden compleja paso a paso.
+        // Builder. Armamos la orden paso a paso, con sus extras.
         OrdenTransporte orden = new OrdenTransporte.Builder(entrada.nombreCliente(), bodega, cliente)
                 .conPeso(entrada.pesoPaqueteKg())
                 .fragil()
@@ -101,19 +97,19 @@ public final class Cliente {
                 .construir();
         salida.patron("Builder", orden.toString());
 
-        // FACTORY METHOD: un centro urbano decide qué vehículo crear.
+        // Factory Method. El centro urbano decide que vehiculo toca.
         Vehiculo vehiculo = new CentroDespachoUrbano().asignarVehiculo();
         salida.patron("Factory Method", "Asignado: " + vehiculo.descripcion()
                 + " (" + vehiculo.capacidadKg() + " kg)");
 
-        // ABSTRACT FACTORY: familia coherente de productos (premium).
+        // Abstract Factory. El servicio premium entrega una familia que combina.
         FabricaServicio fabrica = new FabricaServicioPremium();
         Vehiculo vehiculoPremium = fabrica.crearVehiculo();
         Embalaje embalaje = fabrica.crearEmbalaje();
         salida.patron("Abstract Factory", "Servicio premium: "
                 + vehiculoPremium.descripcion() + " + " + embalaje.tipo());
 
-        // PROTOTYPE: se clona una plantilla de ruta y se adapta el clon.
+        // Prototype. Clonamos una ruta base y le cambiamos lo que haga falta.
         PlantillaRuta base = new PlantillaRuta("Ruta base")
                 .agregarParada(bodega)
                 .agregarParada(cliente);
@@ -135,26 +131,26 @@ public final class Cliente {
         Ubicacion cliente = entrada.casaCliente();
         String zona = entrada.zonaTarifa();
 
-        // ADAPTER: adaptamos una API de mapas externa a nuestra interfaz.
+        // Adapter. Adaptamos la API de mapas externa a lo que nosotros usamos.
         ServicioDistancia distancia = new AdaptadorApiMapas(new ApiMapasExterna());
 
-        // PROXY: envolvemos el servicio de tarifas con una caché.
+        // Proxy. Envolvemos el servicio de tarifas con una cache.
         ProxyTarifasCache tarifas = new ProxyTarifasCache(new ServicioTarifasReal());
 
-        // FACADE: una sola llamada esconde distancia (Adapter) + tarifa (Proxy).
+        // Facade. Una sola llamada esconde la distancia del Adapter y la tarifa del Proxy.
         FachadaReservas reservas = new FachadaReservas(distancia, tarifas);
         double costo1 = reservas.cotizar(bodega, cliente, zona);
-        double costo2 = reservas.cotizar(bodega, cliente, zona); // segunda vez: caché
+        double costo2 = reservas.cotizar(bodega, cliente, zona); // la segunda sale de la cache
         salida.patron("Facade", String.format("Cotización 1: %.2f | Cotización 2: %.2f",
                 costo1, costo2));
         salida.patron("Proxy", "Consultas reales: " + tarifas.consultasReales()
                 + " | Servidas desde caché: " + tarifas.consultasEnCache());
 
-        // BRIDGE: tipo de envío y medio de transporte varían por separado.
+        // Bridge. El tipo de envio y el medio van por separado.
         EnvioNacional envio = new EnvioNacional(new TransporteAereo());
         salida.patron("Bridge", envio.entregar());
 
-        // COMPOSITE: una ruta compuesta por tramos y sub-rutas.
+        // Composite. Una ruta hecha de tramos y de otras rutas.
         ComponenteRuta primeraMilla = new Tramo("Bodega", "Hub", 8.0);
         RutaCompuesta ultimaMilla = new RutaCompuesta("Última milla")
                 .agregar(new Tramo("Hub", "Barrio", 5.0))
@@ -165,12 +161,12 @@ public final class Cliente {
         salida.patron("Composite", String.format("%s = %.1f km",
                 rutaTotal.describir(), rutaTotal.distanciaKm()));
 
-        // DECORATOR: añadimos extras al envío básico.
+        // Decorator. Le vamos pegando extras al envio basico.
         ServicioEnvio servicio = new ConEntregaUrgente(new ConSeguro(new EnvioBasico(10.0)));
         salida.patron("Decorator", String.format("%s = %.2f",
                 servicio.descripcion(), servicio.costo()));
 
-        // FLYWEIGHT: muchas unidades comparten el mismo objeto "modelo".
+        // Flyweight. Muchas unidades comparten el mismo objeto modelo.
         FabricaModelos modelos = new FabricaModelos();
         ModeloVehiculo sprinter = modelos.obtener("Mercedes", "Sprinter", 0.12);
         UnidadFlota u1 = new UnidadFlota("AB-123", sprinter);
@@ -192,7 +188,7 @@ public final class Cliente {
         Ubicacion bodega = entrada.bodegaCentral();
         Ubicacion cliente = entrada.casaCliente();
 
-        // CHAIN OF RESPONSIBILITY: validamos la orden con una cadena.
+        // Chain of Responsibility. La orden pasa por una cadena de validadores.
         OrdenTransporte orden = new OrdenTransporte.Builder(entrada.nombreCliente(), bodega, cliente)
                 .conPeso(entrada.pesoPaqueteKg())
                 .construir();
@@ -202,28 +198,29 @@ public final class Cliente {
         salida.patron("Chain of Responsibility",
                 "Validación: " + (error == null ? "OK" : "ERROR -> " + error));
 
-        // STRATEGY: elegimos el algoritmo de tarifa en tiempo de ejecución.
+        // Strategy. Elegimos como calcular la tarifa en el momento.
         for (EstrategiaTarifa estrategia : List.of(new TarifaPorDistancia(), new TarifaPorPeso())) {
             double precio = estrategia.calcular(entrada.distanciaEjemploKm(), entrada.pesoPaqueteKg());
             salida.patron("Strategy",
                     String.format("Tarifa %s = %.2f", estrategia.nombre(), precio));
         }
 
-        // OBSERVER + STATE + MEMENTO + COMMAND sobre un mismo paquete.
+        // Aqui conviven cuatro patrones sobre un mismo paquete.
+        // Observer, State, Memento y Command.
         Paquete paquete = new Paquete(entrada.numeroEnvio());
         paquete.suscribir(new NotificadorCliente("SMS", salida.canal("Observer")));
         paquete.suscribir(new NotificadorCliente("Email", salida.canal("Observer")));
 
         PanelOperaciones panel = new PanelOperaciones();
         salida.patron("State", "Estado inicial: " + paquete.estadoActual());
-        panel.ejecutar(new AvanzarEnvioComando(paquete)); // -> EN_RUTA
-        panel.ejecutar(new AvanzarEnvioComando(paquete)); // -> ENTREGADO
+        panel.ejecutar(new AvanzarEnvioComando(paquete)); // pasa a EN_RUTA
+        panel.ejecutar(new AvanzarEnvioComando(paquete)); // pasa a ENTREGADO
         salida.patron("State", "Estado final: " + paquete.estadoActual());
-        panel.deshacerUltimo(); // Command + Memento
+        panel.deshacerUltimo(); // deshacemos usando Command y Memento
         salida.patron("Command", "Deshacer última operación (Command + Memento)");
         salida.patron("State", "Tras deshacer: " + paquete.estadoActual());
 
-        // ITERATOR: recorremos la flota sin conocer su estructura interna.
+        // Iterator. Recorremos la flota sin saber como esta guardada por dentro.
         Flota flota = new Flota();
         entrada.unidadesFlota().forEach(flota::agregar);
         StringBuilder listado = new StringBuilder();
@@ -232,7 +229,7 @@ public final class Cliente {
         }
         salida.patron("Iterator", "Flota:" + listado);
 
-        // MEDIATOR: los conductores se coordinan a través del centro de despacho.
+        // Mediator. Los conductores se hablan a traves del centro, no entre ellos.
         CentroDespachoRadio central = new CentroDespachoRadio();
         List<String> nombres = entrada.nombresConductores();
         Conductor emisor = new Conductor(nombres.get(0), central);
@@ -249,11 +246,11 @@ public final class Cliente {
             }
         }
 
-        // TEMPLATE METHOD: el esqueleto del proceso de entrega es fijo.
+        // Template Method. Los pasos de la entrega van en un orden fijo.
         mostrarEntrega("Express", new EntregaExpress());
         mostrarEntrega("Económica", new EntregaEconomica());
 
-        // VISITOR: un visitante de facturación recorre envíos de distinto tipo.
+        // Visitor. Un visitante de facturacion recorre envios de distinto tipo.
         VisitanteFacturacion facturacion = new VisitanteFacturacion();
         List<ElementoFacturable> facturables = List.of(
                 new EnvioLocal(15.0),

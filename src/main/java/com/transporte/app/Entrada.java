@@ -2,14 +2,10 @@ package com.transporte.app;
 
 import com.transporte.dominio.Ubicacion;
 
-/**
- * Responsabilidad única: PROVEER LOS DATOS DE ENTRADA.
- *
- * Es la única fuente de datos del programa. El {@link Cliente} le pide los datos
- * que necesita y no sabe de dónde salen. Hoy devuelve valores de ejemplo fijos;
- * mañana podría leerlos de la consola, de un archivo o de una base de datos sin
- * que el resto del programa cambie.
- */
+// Aqui viven todos los datos del programa.
+// El Cliente los pide y no se entera de donde salen. Por ahora son valores
+// fijos de ejemplo, pero manana podriamos leerlos de consola o de un archivo
+// y no habria que tocar nada mas.
 public final class Entrada {
 
     public Ubicacion bodegaCentral() {

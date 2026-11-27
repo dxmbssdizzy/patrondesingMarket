@@ -1,8 +1,6 @@
 package com.transporte.patrones.estructurales.composite;
 
-/**
- * Hoja del Composite: un tramo directo entre dos puntos.
- */
+// La hoja del Composite, un tramo directo entre dos puntos.
 public final class Tramo implements ComponenteRuta {
 
     private final String desde;

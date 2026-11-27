@@ -1,11 +1,8 @@
 package com.transporte.patrones.estructurales.decorator;
 
-/**
- * PATRÓN DECORATOR (Estructural).
- *
- * Componente base: un servicio de envío con un costo y una descripción.
- * Los decoradores añadirán responsabilidades (extras) envolviendo este objeto.
- */
+// Decorator.
+// El componente base, un servicio de envio con su costo y su descripcion.
+// Los decoradores le van sumando extras envolviendolo.
 public interface ServicioEnvio {
 
     double costo();

@@ -1,15 +1,9 @@
 package com.transporte.app;
 
-/**
- * Responsabilidad única: PRESENTACIÓN.
- *
- * Es el único punto del programa que escribe en la salida estándar. Ninguna
- * clase de patrón imprime por su cuenta: todas devuelven datos y el {@link Cliente}
- * se los entrega a esta clase para que los interprete y los muestre.
- *
- * Así, si mañana se quisiera escribir a un archivo, a un log o a una interfaz
- * gráfica, solo cambiaría esta clase.
- */
+// Esta es la unica clase que escribe en consola.
+// Ningun patron imprime por su cuenta, todos devuelven datos y el Cliente
+// se los pasa a Salida para que los muestre. Si algun dia quisieramos escribir
+// a un archivo o a una interfaz grafica, solo tocariamos aqui.
 public final class Salida {
 
     public void titulo(String texto) {
@@ -20,12 +14,12 @@ public final class Salida {
         System.out.println("--- " + texto + " ---");
     }
 
-    /** Línea de un patrón: la etiqueta entre corchetes y su mensaje. */
+    // Una linea de un patron, la etiqueta entre corchetes y el mensaje.
     public void patron(String patron, String mensaje) {
         System.out.println("  [" + patron + "] " + mensaje);
     }
 
-    /** Línea de detalle, con sangría mayor (sub-paso de un patrón). */
+    // Una linea de detalle, mas metida, para los sub-pasos de un patron.
     public void detalle(String mensaje) {
         System.out.println("    " + mensaje);
     }
@@ -38,11 +32,9 @@ public final class Salida {
         System.out.println();
     }
 
-    /**
-     * Devuelve un canal de salida reutilizable para una etiqueta de patrón.
-     * Útil para inyectarlo donde se necesite un destino de mensajes (p. ej. el
-     * notificador del patrón Observer) sin acoplar esa clase a Salida.
-     */
+    // Devuelve un canal de salida que se puede inyectar donde haga falta
+    // un destino de mensajes, por ejemplo el notificador del Observer, sin
+    // que esa clase quede atada a Salida.
     public java.util.function.Consumer<String> canal(String patron) {
         return mensaje -> patron(patron, mensaje);
     }

@@ -2,13 +2,10 @@ package com.transporte.patrones.estructurales.adapter;
 
 import com.transporte.dominio.Ubicacion;
 
-/**
- * PATRÓN ADAPTER (Estructural).
- *
- * Adapta la {@link ApiMapasExterna} (coordenadas crudas, metros) a la interfaz
- * {@link ServicioDistancia} que nuestra aplicación entiende (ubicaciones, km).
- * El resto del sistema no se entera de la API externa.
- */
+// Adapter.
+// Adapta la ApiMapasExterna, que trabaja con coordenadas crudas y metros, a la
+// interfaz que usa nuestra aplicacion, con ubicaciones y kilometros. El resto del sistema ni
+// se entera de que por debajo hay una API de un tercero.
 public final class AdaptadorApiMapas implements ServicioDistancia {
 
     private final ApiMapasExterna apiExterna;

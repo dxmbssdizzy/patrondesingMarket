@@ -4,7 +4,7 @@ public final class EstadoEntregado implements EstadoEnvio {
 
     @Override
     public EstadoEnvio siguiente() {
-        return this; // estado final: no avanza más
+        return this; // estado final, aca ya no avanza mas
     }
 
     @Override

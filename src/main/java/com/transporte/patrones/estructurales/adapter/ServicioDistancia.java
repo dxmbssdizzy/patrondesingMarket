@@ -2,12 +2,10 @@ package com.transporte.patrones.estructurales.adapter;
 
 import com.transporte.dominio.Ubicacion;
 
-/**
- * Interfaz que nuestra aplicación espera para calcular distancias.
- * Es el "Target" del patrón Adapter.
- */
+// Lo que nuestra aplicacion espera para calcular distancias.
+// En el Adapter esto seria el Target, la interfaz con la que queremos trabajar.
 public interface ServicioDistancia {
 
-    /** Distancia en kilómetros entre dos ubicaciones. */
+    // Distancia en kilometros entre dos ubicaciones.
     double calcularKm(Ubicacion origen, Ubicacion destino);
 }

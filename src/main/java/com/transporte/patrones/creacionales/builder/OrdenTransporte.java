@@ -2,12 +2,9 @@ package com.transporte.patrones.creacionales.builder;
 
 import com.transporte.dominio.Ubicacion;
 
-/**
- * Producto construido por el Builder: una orden de transporte.
- *
- * Es inmutable y solo se puede crear a través de su {@link Builder},
- * evitando constructores telescópicos (antipatrón) con muchos parámetros.
- */
+// La orden de transporte, que es lo que arma el Builder.
+// Es inmutable y solo se puede crear con su Builder, asi nos quitamos de
+// encima el constructor con un monton de parametros que nadie entiende.
 public final class OrdenTransporte {
 
     private final String cliente;
@@ -58,12 +55,9 @@ public final class OrdenTransporte {
                 urgente ? ", urgente" : "");
     }
 
-    /**
-     * PATRÓN BUILDER (Creacional).
-     *
-     * Separa la construcción de una orden compleja de su representación,
-     * permitiendo crearla paso a paso con una API fluida y legible.
-     */
+    // Builder.
+    // Vamos armando la orden paso a paso, encadenando metodos, y al final
+    // llamamos a construir(). Queda mucho mas claro que un constructor largo.
     public static final class Builder {
 
         private final String cliente;

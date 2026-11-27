@@ -1,12 +1,9 @@
 package com.transporte.patrones.comportamiento.strategy;
 
-/**
- * PATRÓN STRATEGY (Comportamiento).
- *
- * Define una familia de algoritmos de cálculo de precio intercambiables.
- * El contexto elige una estrategia concreta en tiempo de ejecución sin cambiar
- * su propio código (abierto/cerrado, OCP de SOLID).
- */
+// Patron Strategy.
+// Define una familia de algoritmos de calculo de precio que se pueden
+// intercambiar. El contexto elige una estrategia en tiempo de ejecucion sin
+// tocar su propio codigo, eso es el principio abierto cerrado de SOLID.
 public interface EstrategiaTarifa {
 
     double calcular(double distanciaKm, double pesoKg);

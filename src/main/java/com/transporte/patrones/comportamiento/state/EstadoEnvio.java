@@ -1,16 +1,12 @@
 package com.transporte.patrones.comportamiento.state;
 
-/**
- * PATRÓN STATE (Comportamiento).
- *
- * Representa un estado del ciclo de vida del envío. Cada estado concreto sabe
- * cuál es el siguiente y su propio nombre, de modo que la transición vive en
- * los estados y no en una cadena de if/switch (evita el antipatrón de
- * condicionales gigantes).
- */
+// Patron State.
+// Es un estado del ciclo de vida del envio. Cada estado concreto sabe cual es
+// el siguiente y como se llama, asi la transicion vive en los estados y no en
+// un switch enorme lleno de if.
 public interface EstadoEnvio {
 
-    /** Devuelve el estado al que se avanza; si es final, se devuelve a sí mismo. */
+    // Devuelve el estado al que se avanza. Si ya es el final se devuelve a si mismo.
     EstadoEnvio siguiente();
 
     String nombre();

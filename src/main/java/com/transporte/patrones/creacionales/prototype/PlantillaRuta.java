@@ -4,14 +4,11 @@ import com.transporte.dominio.Ubicacion;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * PATRÓN PROTOTYPE (Creacional).
- *
- * Permite crear nuevas rutas copiando una plantilla ya configurada, en vez de
- * construirlas desde cero. El método {@link #clonar()} crea una lista de paradas
- * nueva e independiente; las {@link Ubicacion} que contiene son inmutables, por
- * lo que compartir sus referencias es seguro (no hace falta copiarlas una a una).
- */
+// Prototype.
+// En vez de armar una ruta desde cero, partimos de una ya hecha y la clonamos.
+// clonar() crea una lista de paradas nueva e independiente. Las Ubicacion son
+// inmutables, asi que podemos compartir sus referencias sin problema, no hace
+// falta copiarlas una por una.
 public final class PlantillaRuta {
 
     private String nombre;
@@ -22,7 +19,7 @@ public final class PlantillaRuta {
         this.paradas = new ArrayList<>();
     }
 
-    /** Constructor de copia usado por {@link #clonar()}. */
+    // Constructor de copia, lo usa clonar().
     private PlantillaRuta(PlantillaRuta original) {
         this.nombre = original.nombre;
         this.paradas = new ArrayList<>(original.paradas);

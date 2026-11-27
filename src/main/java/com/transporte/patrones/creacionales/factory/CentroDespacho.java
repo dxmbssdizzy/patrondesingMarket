@@ -1,23 +1,16 @@
 package com.transporte.patrones.creacionales.factory;
 
-/**
- * PATRÓN FACTORY METHOD (Creacional).
- *
- * Define el esqueleto para asignar un vehículo a un despacho, pero deja que las
- * subclases decidan QUÉ vehículo concreto crear mediante el método fábrica
- * {@link #crearVehiculo()}.
- *
- * Así el código que asigna vehículos no depende de clases concretas (DIP de SOLID).
- */
+// Factory Method.
+// El centro de despacho sabe como asignar un vehiculo, pero no sabe cual.
+// Eso lo decide cada centro concreto en crearVehiculo(). Asi el codigo que
+// asigna no depende de clases concretas.
 public abstract class CentroDespacho {
 
-    /** Método fábrica: cada centro decide qué vehículo produce. */
+    // El metodo fabrica. Cada centro decide que vehiculo saca.
     protected abstract Vehiculo crearVehiculo();
 
-    /**
-     * Operación de negocio que usa el producto creado por el método fábrica.
-     * Devuelve el vehículo; la presentación es responsabilidad de la capa de salida.
-     */
+    // Operacion de negocio que usa el vehiculo que fabrica el metodo de arriba.
+    // Devuelve el vehiculo. Mostrarlo es cosa de la capa de salida.
     public Vehiculo asignarVehiculo() {
         return crearVehiculo();
     }

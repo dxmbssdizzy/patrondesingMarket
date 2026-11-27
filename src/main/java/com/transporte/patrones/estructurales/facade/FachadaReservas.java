@@ -4,14 +4,11 @@ import com.transporte.dominio.Ubicacion;
 import com.transporte.patrones.estructurales.adapter.ServicioDistancia;
 import com.transporte.patrones.estructurales.proxy.ServicioTarifas;
 
-/**
- * PATRÓN FACADE (Estructural).
- *
- * Ofrece una interfaz única y simple ("cotizar un envío") que esconde la
- * complejidad de coordinar varios subsistemas: el cálculo de distancia
- * (Adapter) y la consulta de tarifas (Proxy). El cliente solo habla con la
- * fachada y no necesita conocer el subsistema.
- */
+// Facade.
+// Da una sola operacion sencilla, cotizar un envio, que esconde el lio de
+// coordinar varios subsistemas, el calculo de distancia del Adapter y la consulta
+// de tarifas del Proxy. El cliente solo habla con la fachada y no tiene que saber
+// que hay detras.
 public final class FachadaReservas {
 
     private final ServicioDistancia servicioDistancia;

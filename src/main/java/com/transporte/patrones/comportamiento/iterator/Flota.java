@@ -5,13 +5,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-/**
- * PATRÓN ITERATOR (Comportamiento).
- *
- * La flota es una colección que expone un {@link Iterator} para recorrer sus
- * unidades sin revelar su estructura interna. Implementa {@link Iterable} para
- * integrarse con el for-each de Java de forma idiomática.
- */
+// Iterator.
+// La flota es una coleccion que da un iterador para recorrer sus unidades sin
+// mostrar como estan guardadas por dentro. Implementa Iterable para poder usar
+// el for-each de Java, que es lo natural.
 public final class Flota implements Iterable<String> {
 
     private final List<String> unidades = new ArrayList<>();
@@ -25,7 +22,7 @@ public final class Flota implements Iterable<String> {
         return new IteradorFlota();
     }
 
-    /** Iterador concreto que recorre las unidades en orden. */
+    // El iterador que recorre las unidades en orden.
     private final class IteradorFlota implements Iterator<String> {
 
         private int indice = 0;

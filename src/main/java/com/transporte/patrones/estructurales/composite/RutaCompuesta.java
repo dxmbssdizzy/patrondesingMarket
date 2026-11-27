@@ -4,10 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.StringJoiner;
 
-/**
- * Compuesto del Composite: una ruta formada por varios componentes, que a su
- * vez pueden ser tramos u otras rutas. Delega las operaciones en sus hijos.
- */
+// El compuesto del Composite, una ruta hecha de varios componentes, que a su
+// vez pueden ser tramos u otras rutas. Reparte el trabajo entre sus hijos.
 public final class RutaCompuesta implements ComponenteRuta {
 
     private final String nombre;

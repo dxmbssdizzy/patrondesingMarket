@@ -1,14 +1,10 @@
 package com.transporte.patrones.estructurales.bridge;
 
-/**
- * PATRÓN BRIDGE (Estructural).
- *
- * Lado "Abstracción": el tipo de envío. Mantiene una referencia a un
- * {@link MedioTransporte} (la implementación) y delega en él la parte física.
- *
- * Así el tipo de envío (nacional, internacional...) y el medio (terrestre,
- * aéreo...) evolucionan por separado sin multiplicar subclases.
- */
+// Bridge.
+// Este es el lado de la abstraccion, el tipo de envio. Guarda un MedioTransporte
+// y le deja a el la parte fisica del traslado.
+// Asi el tipo de envio, nacional o internacional, y el medio, terrestre o aereo,
+// crecen cada uno por su lado, sin tener que crear una clase por cada combinacion.
 public abstract class Envio {
 
     protected final MedioTransporte medio;

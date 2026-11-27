@@ -1,9 +1,7 @@
 package com.transporte.patrones.estructurales.flyweight;
 
-/**
- * Contexto que combina el estado extrínseco (placa, propio de cada unidad) con
- * una referencia al flyweight {@link ModeloVehiculo} (estado compartido).
- */
+// Junta la parte propia de cada unidad, la placa, con una referencia al
+// flyweight ModeloVehiculo, que es la parte compartida.
 public final class UnidadFlota {
 
     private final String placa;

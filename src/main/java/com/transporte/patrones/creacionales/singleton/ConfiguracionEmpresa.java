@@ -1,15 +1,12 @@
 package com.transporte.patrones.creacionales.singleton;
 
-/**
- * PATRÓN SINGLETON (Creacional).
- *
- * Garantiza que exista una única instancia de la configuración de la empresa
- * y ofrece un punto de acceso global a ella.
- *
- * Implementación con "initialization-on-demand holder": es segura entre hilos
- * y perezosa sin necesidad de bloqueos (synchronized), evitando el antipatrón
- * del Singleton con doble verificación mal hecho.
- */
+// Singleton.
+// Solo queremos una configuracion de la empresa en todo el programa, y que
+// cualquiera pueda llegar a ella.
+//
+// Uso el truco del holder, la instancia se crea la primera vez que alguien
+// la pide, es segura entre hilos y no necesito synchronized. Ademas es
+// inmutable, asi que no se vuelve una variable global que todos puedan tocar.
 public final class ConfiguracionEmpresa {
 
     private final String nombreEmpresa;

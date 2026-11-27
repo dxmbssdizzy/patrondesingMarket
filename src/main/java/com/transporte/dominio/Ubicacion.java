@@ -1,8 +1,8 @@
 package com.transporte.dominio;
 
-/**
- * Valor inmutable que representa un punto geográfico (una parada de la ruta).
- */
+// Un punto en el mapa, con su nombre y sus coordenadas.
+// Es inmutable, una vez creado no cambia, asi que se puede compartir sin
+// miedo entre varios objetos.
 public final class Ubicacion {
 
     private final String nombre;

@@ -2,13 +2,10 @@ package com.transporte.patrones.comportamiento.chain;
 
 import com.transporte.patrones.creacionales.builder.OrdenTransporte;
 
-/**
- * PATRÓN CHAIN OF RESPONSIBILITY (Comportamiento).
- *
- * Cada validador decide si la orden pasa su regla y, si procede, delega en el
- * siguiente eslabón de la cadena. Así se pueden añadir, quitar o reordenar
- * validaciones sin tocar las demás.
- */
+// Chain of Responsibility.
+// Cada validador revisa su regla y, si todo va bien, le pasa la orden al
+// siguiente de la cadena. Asi podemos agregar, quitar o reordenar validaciones
+// sin tocar las demas.
 public abstract class ValidadorOrden {
 
     private ValidadorOrden siguiente;
@@ -18,7 +15,7 @@ public abstract class ValidadorOrden {
         return siguiente;
     }
 
-    /** Devuelve null si todo es válido, o un mensaje de error si falla. */
+    // Devuelve null si todo esta bien, o el mensaje de error si algo falla.
     public String validar(OrdenTransporte orden) {
         String error = revisar(orden);
         if (error != null) {

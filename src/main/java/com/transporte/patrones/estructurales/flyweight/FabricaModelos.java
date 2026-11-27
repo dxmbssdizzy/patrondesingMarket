@@ -3,10 +3,8 @@ package com.transporte.patrones.estructurales.flyweight;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Fábrica de flyweights: garantiza que cada modelo se cree UNA sola vez y se
- * reutilice. Si el modelo ya existe en la caché, devuelve la misma instancia.
- */
+// La fabrica de flyweights, se asegura de que cada modelo se cree una sola vez
+// y se reutilice. Si el modelo ya esta en la cache, devuelve el mismo objeto.
 public final class FabricaModelos {
 
     private final Map<String, ModeloVehiculo> cache = new HashMap<>();
