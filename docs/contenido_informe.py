@@ -39,61 +39,48 @@ PORTADA = {
 # Cada elemento es un párrafo.
 # ---------------------------------------------------------------------------
 EXPLICACION_GENERAL = [
-    "TransExpress es una empresa ficticia de servicio de transporte y "
-    "paquetería construida como aplicación Java con un único objetivo "
-    "didáctico: que los 23 patrones de diseño de la Gang of Four coexistan y "
-    "colaboren dentro de un mismo flujo de negocio, en lugar de presentarse "
-    "como 23 ejemplos aislados. Se toma como base el catálogo de Refactoring "
-    "Guru (que agrupa 22 patrones) y se añade el Interpreter, que aparece en "
-    "el libro original de la Gang of Four pero que ese catálogo no incluye, de "
-    "modo que el proyecto cubre los 23 patrones clásicos. La simulación "
-    "recorre el ciclo de vida de un envío —desde que se arma la orden hasta "
-    "que se factura— y, en cada paso, entra en juego uno o varios patrones.",
+    "TransExpress es la empresa utilizada para el objetivo de representar los "
+    "23 patrones de diseño y como estos pueden coexistir y colaborar dentro de "
+    "la misma lógica del negocio, en lugar de estar aislados. La simulación "
+    "recorre el ciclo de vida de un envio, desde que se arma la orden hasta "
+    "que se factura.",
 
-    "El proyecto aplica los principios SOLID y evita antipatrones comunes. "
-    "Por ejemplo, el patrón State reemplaza las cadenas de condicionales que "
+    "El proyecto aplica los principios SOLID y evita antipatrones comunes. Por "
+    "ejemplo, el patrón State reemplaza las cadenas de condicionales que "
     "normalmente gobiernan el ciclo de vida de un pedido; el Singleton se usa "
-    "de forma inmutable para no degenerar en una variable global mutable; y "
-    "el Builder evita el antipatrón del constructor telescópico. Cada patrón "
-    "se mantiene lo más sencillo y legible posible, priorizando la claridad "
-    "sobre el realismo exhaustivo.",
+    "de forma inmutable para no degenerar en una variable global mutable; y el "
+    "Builder evita el antipatrón del constructor telescópico. Cada patrón se "
+    "mantiene lo más sencillo y legible posible.",
 
-    "La ejecución separa responsabilidades en cuatro clases de "
-    "infraestructura. Main es el punto de entrada: solo ensambla las piezas "
-    "y lanza al Cliente. Cliente contiene la lógica central y orquesta los "
-    "patrones; es el único que conoce a Entrada y a Salida. Entrada es la "
-    "única fuente de datos del programa, y Salida es el único punto que "
-    "muestra información por consola. Gracias a esta separación, ninguna "
-    "clase de patrón lee ni imprime por su cuenta: todas devuelven datos y "
-    "el Cliente los entrega a Salida. Así se obtiene una responsabilidad "
-    "simple y bien delimitada en cada capa.",
+    "La ejecución se separa en cuatro clases de infraestructura, siendo main "
+    "el punto que lanza el cliente. Cliente que contiene la lógica central y "
+    "orquesta a los patrones (siendo el único que conoce a entrada y salida). "
+    "Entrada es la única fuente de datos y Salida es el único punto que "
+    "muestra información, viéndose por consola. Gracias a estas cuatro clases "
+    "se extiende una escalabilidad futura y se obtiene el principio de "
+    "responsabilidad simple.",
 
-    "Los patrones se agrupan en tres familias. Los creacionales (Singleton, "
-    "Factory Method, Abstract Factory, Builder y Prototype) se encargan de "
-    "crear objetos del dominio: la configuración de la empresa, los "
-    "vehículos, las familias de servicio, las órdenes y las plantillas de "
-    "ruta. Los estructurales (Adapter, Bridge, Composite, Decorator, Facade, "
+    "Los patrones se agrupan en tres familias y poseen dinámicas diferentes:",
+
+    "Los creacionales (Singleton, Factory Method, Abstract Factory, Builder y "
+    "Prototype) se encargan de crear objetos del dominio: la configuración de "
+    "la empresa, los vehículos, las familias de servicio, las órdenes y las "
+    "plantillas de ruta.",
+
+    "Los estructurales (Adapter, Bridge, Composite, Decorator, Facade, "
     "Flyweight y Proxy) ensamblan esos objetos en estructuras más grandes: "
     "integran una API externa, separan el tipo de envío del medio de "
     "transporte, construyen rutas compuestas, añaden extras al servicio, "
-    "esconden subsistemas, comparten datos de modelos y cachean tarifas. "
-    "Los de comportamiento (Chain of Responsibility, Command, Iterator, "
-    "Mediator, Memento, Observer, State, Strategy, Template Method y Visitor) "
-    "reparten responsabilidades y algoritmos: validan órdenes, encapsulan "
-    "operaciones con deshacer, recorren la flota, coordinan conductores, "
-    "guardan y restauran estados, notifican al cliente, modelan el ciclo de "
-    "vida del envío, calculan tarifas, fijan el esqueleto de la entrega y "
-    "recorren la estructura para facturar.",
+    "esconden subsistemas, comparten datos de modelos y cachean tarifas.",
 
-    "La mejor evidencia de convivencia es la clase Paquete, que reúne cuatro "
-    "patrones de comportamiento sobre un mismo objeto: cambia de estado "
-    "(State), notifica a sus observadores en cada transición (Observer), cada "
-    "avance se envuelve en un comando con deshacer (Command) y ese deshacer "
-    "se apoya en una instantánea (Memento). En el plano estructural, la "
-    "fachada de reservas (Facade) coordina a su vez el cálculo de distancia "
-    "(Adapter) y la consulta de tarifas (Proxy). De esta manera, los patrones "
-    "no solo están presentes, sino que se apoyan entre sí dentro del mismo "
-    "escenario.",
+    "Los de comportamiento (Chain of Responsibility, Command, Iterator, "
+    "Mediator, Memento, Observer, State, Strategy, Template Method, Visitor e "
+    "Interpreter) reparten responsabilidades y algoritmos: validan órdenes, "
+    "encapsulan operaciones con deshacer, recorren la flota, coordinan "
+    "conductores, guardan y restauran estados, notifican al cliente, modelan "
+    "el ciclo de vida del envío, calculan tarifas, fijan el esqueleto de la "
+    "entrega, recorren la estructura para facturar y evalúan reglas de recargo "
+    "con un mini lenguaje propio.",
 ]
 
 
@@ -183,12 +170,9 @@ PATRONES = [
             "para la configuración de la empresa (nombre y moneda), que debe "
             "ser la misma en todo el programa.",
             "La implementación emplea la técnica del initialization-on-demand "
-            "holder: una clase interna estática crea la instancia la primera "
-            "vez que se la solicita. Es segura entre hilos y perezosa sin "
-            "necesidad de bloqueos (synchronized), evitando el antipatrón del "
-            "doble chequeo mal implementado. Además, la instancia es "
-            "inmutable (solo lectura), por lo que no degenera en una variable "
-            "global mutable.",
+            "holder, una clase interna estática crea la instancia la primera "
+            "vez que se la solicita, la instancia es inmutable (solo lectura), "
+            "por lo que no degenera en una variable global mutable.",
         ],
         "clases": [
             {"nombre": "ConfiguracionEmpresa", "rol": "Singleton",
@@ -209,8 +193,7 @@ PATRONES = [
             "lo utiliza. El centro urbano produce una Moto y el de carga "
             "produce un Camión. Así, el código que asigna vehículos no depende "
             "de clases concretas, respetando el principio de inversión de "
-            "dependencias. La presentación del resultado la realiza la capa de "
-            "salida, no el patrón.",
+            "dependencias.",
         ],
         "clases": [
             {"nombre": "Vehiculo", "rol": "Producto",
@@ -241,10 +224,7 @@ PATRONES = [
             "La interfaz FabricaServicio declara crearVehiculo() y "
             "crearEmbalaje(). La fábrica económica combina Moto con embalaje "
             "estándar, y la premium combina Furgoneta con embalaje premium. "
-            "Cada fábrica concreta garantiza la coherencia de la familia que "
-            "entrega, lo que distingue a este patrón del Factory Method: aquí "
-            "se crean varios productos relacionados, no uno solo. Reutiliza la "
-            "interfaz Vehiculo definida en el Factory Method.",
+            "Reutiliza la interfaz Vehiculo definida en el Factory Method.",
         ],
         "clases": [
             {"nombre": "Embalaje", "rol": "Producto abstracto",
@@ -273,8 +253,8 @@ PATRONES = [
             "obligatorios (cliente, origen y destino).",
             "Se emplea la variante fluent builder: cada método de "
             "configuración devuelve el propio builder para encadenar llamadas, "
-            "y la construcción termina con construir(). El producto resultante, "
-            "OrdenTransporte, es inmutable y solo puede crearse a través de su "
+            "y la construcción termina con construir(). El producto "
+            "resultante, OrdenTransporte, solo puede crearse a través de su "
             "Builder. De este modo se evita el antipatrón del constructor "
             "telescópico, es decir, múltiples constructores sobrecargados con "
             "cada vez más parámetros.",
@@ -293,13 +273,10 @@ PATRONES = [
             "lugar de construirlos desde cero. En TransExpress se aplica a las "
             "plantillas de ruta: se parte de una ruta base ya configurada y se "
             "clona para adaptarla sin afectar al original.",
-            "El método clonar() usa un constructor de copia privado, una "
-            "alternativa más segura que la interfaz Cloneable de Java. La "
-            "lista de paradas se copia a una lista nueva e independiente; como "
-            "las Ubicacion que contiene son inmutables, compartir sus "
-            "referencias es seguro y no hace falta copiarlas una a una. "
-            "Modificar el clon (renombrarlo o agregar paradas) no altera el "
-            "prototipo original.",
+            "El método clonar() usa un constructor de copia privado. La lista "
+            "de paradas se copia a una lista nueva e independiente; como las "
+            "Ubicacion que contiene son inmutables, compartir sus referencias "
+            "es seguro y no hace falta copiarlas una a una.",
         ],
         "clases": [
             {"nombre": "PlantillaRuta", "rol": "Prototipo",
@@ -319,9 +296,7 @@ PATRONES = [
             "Se usa la variante de object adapter (por composición): "
             "AdaptadorApiMapas implementa la interfaz que la aplicación espera "
             "(ServicioDistancia) y envuelve la API externa (ApiMapasExterna), "
-            "traduciendo las llamadas y convirtiendo metros a kilómetros. El "
-            "resto del sistema no se entera de la existencia de la API "
-            "externa.",
+            "traduciendo las llamadas y convirtiendo metros a kilómetros.",
         ],
         "clases": [
             {"nombre": "ServicioDistancia", "rol": "Interfaz esperada (Target)",
@@ -342,10 +317,7 @@ PATRONES = [
             "envío (nacional, internacional) y el medio de transporte "
             "(terrestre, aéreo) evolucionan por separado.",
             "La abstracción Envio mantiene por composición una referencia a un "
-            "MedioTransporte y le delega la parte física del traslado. De este "
-            "modo se evita la explosión combinatoria de subclases: en lugar de "
-            "crear una clase por cada combinación de tipo y medio, se combinan "
-            "libremente en tiempo de ejecución.",
+            "MedioTransporte y le delega la parte física del traslado.",
         ],
         "clases": [
             {"nombre": "MedioTransporte", "rol": "Implementación (Implementor)",
@@ -374,7 +346,7 @@ PATRONES = [
             "profundidad.",
             "La interfaz ComponenteRuta es común a la hoja (Tramo) y al "
             "compuesto (RutaCompuesta). El compuesto delega recursivamente en "
-            "sus hijos: la distancia total es la suma de las distancias de sus "
+            "sus hijos, la distancia total es la suma de las distancias de sus "
             "componentes. Se eligió la variante segura del patrón, en la que "
             "solo el compuesto tiene el método para agregar hijos; así una "
             "hoja no expone operaciones de gestión que no tendrían sentido.",
@@ -400,10 +372,7 @@ PATRONES = [
             "El componente ServicioEnvio define costo y descripción. El "
             "decorador abstracto ExtraEnvio mantiene una referencia al "
             "servicio envuelto, y cada decorador concreto suma su costo y su "
-            "texto a los del objeto que envuelve. Como los decoradores "
-            "comparten la interfaz del componente, se pueden apilar "
-            "libremente: por ejemplo, un envío básico con seguro y entrega "
-            "urgente.",
+            "texto a los del objeto que envuelve.",
         ],
         "clases": [
             {"nombre": "ServicioEnvio", "rol": "Componente",
@@ -430,9 +399,7 @@ PATRONES = [
             "FachadaReservas coordina dos subsistemas que, a su vez, son otros "
             "patrones: el cálculo de distancia (resuelto con el Adapter) y la "
             "consulta de tarifas (resuelta con el Proxy). El cliente solo "
-            "llama a cotizar() y no necesita conocer el subsistema. Este "
-            "patrón es un buen ejemplo de convivencia, porque apoya su trabajo "
-            "en Adapter y Proxy.",
+            "llama a cotizar() y no necesita conocer el subsistema.",
         ],
         "clases": [
             {"nombre": "FachadaReservas", "rol": "Fachada",
@@ -453,9 +420,7 @@ PATRONES = [
             "(compartido): marca, modelo y consumo. La FabricaModelos actúa "
             "como caché y garantiza que cada modelo se cree una sola vez y se "
             "reutilice. La UnidadFlota combina el estado extrínseco (la placa, "
-            "propia de cada unidad) con una referencia al flyweight. El "
-            "flyweight es inmutable, requisito del patrón, ya que un objeto "
-            "compartido no debe tener estado mutable.",
+            "propia de cada unidad) con una referencia al flyweight.",
         ],
         "clases": [
             {"nombre": "ModeloVehiculo", "rol": "Flyweight",
@@ -477,10 +442,7 @@ PATRONES = [
             "El proxy ProxyTarifasCache comparte la interfaz del servicio real "
             "(ServicioTarifas) y lo sustituye de forma transparente: si una "
             "zona ya fue consultada, devuelve el valor cacheado sin volver a "
-            "llamar al servicio real. El cliente no nota la diferencia. El "
-            "proxy expone contadores de consultas reales y servidas desde "
-            "caché para que la capa de salida pueda mostrarlos, de modo que el "
-            "patrón no imprime por su cuenta.",
+            "llamar al servicio real.",
         ],
         "clases": [
             {"nombre": "ServicioTarifas", "rol": "Interfaz común",
@@ -504,8 +466,7 @@ PATRONES = [
             "La clase base ValidadorOrden mantiene la referencia al siguiente "
             "eslabón y define el método validar(), que revisa su propia regla "
             "y delega en el siguiente si todo está bien. Hay un validador de "
-            "peso y uno de destino. Gracias a la cadena, se pueden añadir, "
-            "quitar o reordenar validaciones sin tocar las demás.",
+            "peso y uno de destino.",
         ],
         "clases": [
             {"nombre": "ValidadorOrden", "rol": "Manejador (abstracto)",
@@ -528,10 +489,7 @@ PATRONES = [
             "La interfaz Comando define ejecutar() y deshacer(). El comando "
             "concreto AvanzarEnvioComando adelanta el estado de un paquete y, "
             "para poder deshacerse, guarda una instantánea antes de ejecutar "
-            "(apoyándose en el patrón Memento) y la restaura al deshacer. El "
-            "invocador PanelOperaciones ejecuta comandos y mantiene un "
-            "historial, sin conocer los detalles de cada comando. Es un buen "
-            "ejemplo de colaboración entre Command y Memento.",
+            "(apoyándose en el patrón Memento) y la restaura al deshacer.",
         ],
         "clases": [
             {"nombre": "Comando", "rol": "Comando (interfaz)",
@@ -553,8 +511,7 @@ PATRONES = [
             "La clase Flota implementa Iterable e incluye un iterador interno "
             "con hasNext() y next(). Al implementar la interfaz estándar de "
             "Java, la flota se integra de forma idiomática con el bucle "
-            "for-each. El iterador lanza NoSuchElementException cuando se "
-            "agota, respetando el contrato de Iterator.",
+            "for-each.",
         ],
         "clases": [
             {"nombre": "Flota", "rol": "Colección iterable + iterador interno",
@@ -573,9 +530,7 @@ PATRONES = [
             "conductores. Cada Conductor (colega) solo conoce al mediador: le "
             "envía mensajes y recibe los que este le reenvía. El mediador "
             "concreto CentroDespachoRadio retransmite el mensaje de un "
-            "conductor a todos los demás. Para respetar la separación de "
-            "responsabilidades, el conductor guarda los mensajes recibidos en "
-            "lugar de imprimirlos, y el Cliente los muestra a través de Salida.",
+            "conductor a todos los demás.",
         ],
         "clases": [
             {"nombre": "CentroDespacho", "rol": "Mediador (interfaz)",
@@ -624,8 +579,7 @@ PATRONES = [
             "concreto NotificadorCliente produce salida por naturaleza, pero "
             "no imprime por su cuenta: recibe el destino de la salida como una "
             "dependencia inyectada (un Consumer de texto), de modo que la capa "
-            "de salida sigue siendo el único canal real. Así se respeta la "
-            "regla de que solo el Cliente habla con Salida.",
+            "de salida sigue siendo el único canal real.",
         ],
         "clases": [
             {"nombre": "ObservadorEnvio", "rol": "Observador (interfaz)",
@@ -645,10 +599,7 @@ PATRONES = [
             "La interfaz EstadoEnvio define la transición al siguiente estado "
             "y el nombre de cada uno. Cada estado concreto sabe cuál es su "
             "sucesor; el estado final (ENTREGADO) se devuelve a sí mismo. El "
-            "contexto (Paquete) delega en el estado actual. La ventaja clave "
-            "es que las transiciones viven en los estados y no en una cadena "
-            "gigante de condicionales dentro del paquete, evitando ese "
-            "antipatrón.",
+            "contexto (Paquete) delega en el estado actual.",
         ],
         "clases": [
             {"nombre": "EstadoEnvio", "rol": "Estado (interfaz)",
@@ -672,9 +623,8 @@ PATRONES = [
             "La interfaz EstrategiaTarifa declara el cálculo del precio. Una "
             "estrategia cobra por distancia y otra por peso. El contexto (el "
             "Cliente) elige la estrategia a usar sin cambiar su propio código, "
-            "lo que respeta el principio abierto/cerrado: se pueden añadir "
-            "nuevas estrategias sin modificar al llamador. Cada estrategia "
-            "devuelve el valor calculado; no imprime.",
+            "lo que respeta el principio abierto/cerrado, se pueden añadir "
+            "nuevas estrategias sin modificar al llamador.",
         ],
         "clases": [
             {"nombre": "EstrategiaTarifa", "rol": "Estrategia (interfaz)",
@@ -698,10 +648,7 @@ PATRONES = [
             "procesar(), que fija el orden de los pasos (recoger, transportar "
             "y confirmar) y es final para que no se altere. Los pasos recoger "
             "y transportar son abstractos y cada subclase (express o "
-            "económica) los personaliza; confirmar es un paso común. Para "
-            "respetar la separación de responsabilidades, los pasos devuelven "
-            "texto y procesar() devuelve la secuencia para que la capa de "
-            "salida la muestre.",
+            "económica) los personaliza, confirmar es un paso común.",
         ],
         "clases": [
             {"nombre": "ProcesoEntrega", "rol": "Clase plantilla (abstracta)",
@@ -784,22 +731,14 @@ PATRONES = [
 # Sección 4: Entradas y salidas (prosa + salida de consola).
 # ---------------------------------------------------------------------------
 ENTRADAS_SALIDAS = [
-    "El programa no recibe entrada del usuario: todos los datos (ubicaciones, "
-    "nombre del cliente, peso del paquete, si es urgente o frágil, zona de "
-    "tarifa, unidades de la flota, nombres de conductores y mensaje de radio) "
-    "están definidos en la clase Entrada como parte de la demostración. Esta "
-    "clase es la única "
-    "fuente de datos; el Cliente se los pide y no sabe de dónde provienen, de "
-    "modo que en el futuro podrían leerse de consola o de un archivo sin "
-    "afectar al resto del programa.",
+    "El programa posee todos los datos definidos desde entrada como parte de "
+    "la demostración, esta clase es la única fuente de datos. Posee "
+    "escalabilidad para en un futuro aplicar valores desde otros métodos.",
 
     "La salida se produce exclusivamente a través de la clase Salida, que es "
     "el único punto del programa que escribe por consola. Ninguna clase de "
     "patrón imprime por su cuenta: todas devuelven datos y el Cliente los "
-    "entrega a Salida. La simulación recorre las tres familias de patrones en "
-    "orden (creacionales, estructurales y de comportamiento) e imprime una "
-    "línea por patrón, rotulada con su nombre entre corchetes, indicando dónde "
-    "interviene en el ciclo de vida del envío.",
+    "entrega a Salida.",
 
     "En la salida se aprecian las colaboraciones entre patrones. Por ejemplo, "
     "en la sección de comportamiento, el mismo paquete cambia de estado "
