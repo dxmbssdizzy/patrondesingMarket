@@ -42,6 +42,7 @@
     Transporte con paradas compartidas.
     Entrega confirmada y firmada.
   [Visitor] Facturacion total: 2472.50
+  [Interpreter] Regla (URGENTE Y FRAGIL) -> aplica recargo
 
 ===== Fin de la simulacion =====
 

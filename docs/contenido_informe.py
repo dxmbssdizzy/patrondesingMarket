@@ -18,7 +18,7 @@ PORTADA = {
     "universidad_linea1": "Universidad Distrital Francisco José de Caldas",
     "materia": "Modelos de Programación",
     "titulo": "Proyecto Final - TransExpress",
-    "subtitulo": "Los 22 patrones de diseño GoF conviviendo en un mismo sistema",
+    "subtitulo": "Los 23 patrones de diseño GoF conviviendo en un mismo sistema",
     "autores": [
         {
             "nombre": "Juan Diego Charry Rodriguez",
@@ -41,12 +41,14 @@ PORTADA = {
 EXPLICACION_GENERAL = [
     "TransExpress es una empresa ficticia de servicio de transporte y "
     "paquetería construida como aplicación Java con un único objetivo "
-    "didáctico: que los 22 patrones de diseño del catálogo de la Gang of "
-    "Four (según el catálogo de Refactoring Guru) coexistan y colaboren "
-    "dentro de un mismo flujo de negocio, en lugar de presentarse como 22 "
-    "ejemplos aislados. La simulación recorre el ciclo de vida de un envío "
-    "—desde que se arma la orden hasta que se factura— y, en cada paso, "
-    "entra en juego uno o varios patrones.",
+    "didáctico: que los 23 patrones de diseño de la Gang of Four coexistan y "
+    "colaboren dentro de un mismo flujo de negocio, en lugar de presentarse "
+    "como 23 ejemplos aislados. Se toma como base el catálogo de Refactoring "
+    "Guru (que agrupa 22 patrones) y se añade el Interpreter, que aparece en "
+    "el libro original de la Gang of Four pero que ese catálogo no incluye, de "
+    "modo que el proyecto cubre los 23 patrones clásicos. La simulación "
+    "recorre el ciclo de vida de un envío —desde que se arma la orden hasta "
+    "que se factura— y, en cada paso, entra en juego uno o varios patrones.",
 
     "El proyecto aplica los principios SOLID y evita antipatrones comunes. "
     "Por ejemplo, el patrón State reemplaza las cadenas de condicionales que "
@@ -127,7 +129,7 @@ INFRAESTRUCTURA = [
         "nombre": "Cliente",
         "rol": "Lógica central",
         "descripcion":
-            "Contiene la lógica central del escenario. Orquesta los 22 "
+            "Contiene la lógica central del escenario. Orquesta los 23 "
             "patrones agrupados en tres métodos (creacionales, estructurales y "
             "comportamiento). Obtiene todos sus datos de Entrada y envía todo "
             "lo que hay que mostrar a Salida, de modo que la lógica queda "
@@ -739,6 +741,42 @@ PATRONES = [
              "archivo": "patrones/comportamiento/visitor/VisitanteFacturacion.java"},
         ],
     },
+    {
+        "nombre": "Interpreter",
+        "categoria": "Comportamiento",
+        "paquete": "patrones.comportamiento.interpreter",
+        "explicacion": [
+            "Interpreter define una gramática para un lenguaje pequeño y una "
+            "forma de evaluar sus frases. En TransExpress se usa para un mini "
+            "lenguaje de reglas de recargo: una regla como \"URGENTE Y FRAGIL\" "
+            "se arma como un árbol de expresiones y se evalúa contra los datos "
+            "de un envío para decidir si corresponde aplicar un recargo.",
+            "La expresión abstracta ExpresionReglaEnvio declara el método "
+            "interpretar(contexto). Las expresiones terminales (ReglaUrgente y "
+            "ReglaFragil) son las hojas del árbol y consultan un dato concreto "
+            "del contexto; las no terminales (ReglaY y ReglaO) combinan otras "
+            "expresiones, de modo que la gramática se compone recursivamente. "
+            "El ContextoEnvio lleva los datos que las reglas consultan. Este "
+            "patrón es el único que el catálogo de Refactoring Guru no incluye; "
+            "se agregó para completar los 23 patrones clásicos de la Gang of "
+            "Four. Como el resto, no imprime: devuelve un resultado que el "
+            "Cliente entrega a la capa de salida.",
+        ],
+        "clases": [
+            {"nombre": "ExpresionReglaEnvio", "rol": "Expresión abstracta",
+             "archivo": "patrones/comportamiento/interpreter/ExpresionReglaEnvio.java"},
+            {"nombre": "ContextoEnvio", "rol": "Contexto",
+             "archivo": "patrones/comportamiento/interpreter/ContextoEnvio.java"},
+            {"nombre": "ReglaUrgente", "rol": "Expresión terminal",
+             "archivo": "patrones/comportamiento/interpreter/ReglaUrgente.java"},
+            {"nombre": "ReglaFragil", "rol": "Expresión terminal",
+             "archivo": "patrones/comportamiento/interpreter/ReglaFragil.java"},
+            {"nombre": "ReglaY", "rol": "Expresión no terminal",
+             "archivo": "patrones/comportamiento/interpreter/ReglaY.java"},
+            {"nombre": "ReglaO", "rol": "Expresión no terminal",
+             "archivo": "patrones/comportamiento/interpreter/ReglaO.java"},
+        ],
+    },
 ]
 
 
@@ -747,9 +785,10 @@ PATRONES = [
 # ---------------------------------------------------------------------------
 ENTRADAS_SALIDAS = [
     "El programa no recibe entrada del usuario: todos los datos (ubicaciones, "
-    "nombre del cliente, peso del paquete, zona de tarifa, unidades de la "
-    "flota, nombres de conductores y mensaje de radio) están definidos en la "
-    "clase Entrada como parte de la demostración. Esta clase es la única "
+    "nombre del cliente, peso del paquete, si es urgente o frágil, zona de "
+    "tarifa, unidades de la flota, nombres de conductores y mensaje de radio) "
+    "están definidos en la clase Entrada como parte de la demostración. Esta "
+    "clase es la única "
     "fuente de datos; el Cliente se los pide y no sabe de dónde provienen, de "
     "modo que en el futuro podrían leerse de consola o de un archivo sin "
     "afectar al resto del programa.",

@@ -32,6 +32,11 @@ import com.transporte.patrones.comportamiento.chain.ValidadorOrden;
 import com.transporte.patrones.comportamiento.chain.ValidadorPeso;
 import com.transporte.patrones.comportamiento.command.AvanzarEnvioComando;
 import com.transporte.patrones.comportamiento.command.PanelOperaciones;
+import com.transporte.patrones.comportamiento.interpreter.ContextoEnvio;
+import com.transporte.patrones.comportamiento.interpreter.ExpresionReglaEnvio;
+import com.transporte.patrones.comportamiento.interpreter.ReglaFragil;
+import com.transporte.patrones.comportamiento.interpreter.ReglaUrgente;
+import com.transporte.patrones.comportamiento.interpreter.ReglaY;
 import com.transporte.patrones.comportamiento.iterator.Flota;
 import com.transporte.patrones.comportamiento.mediator.CentroDespachoRadio;
 import com.transporte.patrones.comportamiento.mediator.Conductor;
@@ -260,6 +265,15 @@ public final class Cliente {
             total += elemento.aceptar(facturacion);
         }
         salida.patron("Visitor", String.format("Facturacion total: %.2f", total));
+
+        // Interpreter. Armamos una regla de recargo con un mini lenguaje y la
+        // evaluamos contra los datos del envio.
+        ExpresionReglaEnvio reglaRecargo = new ReglaY(new ReglaUrgente(), new ReglaFragil());
+        ContextoEnvio contextoEnvio = new ContextoEnvio(
+                entrada.paqueteUrgente(), entrada.paqueteFragil());
+        boolean aplicaRecargo = reglaRecargo.interpretar(contextoEnvio);
+        salida.patron("Interpreter", "Regla " + reglaRecargo.texto()
+                + " -> " + (aplicaRecargo ? "aplica recargo" : "sin recargo"));
 
         salida.saltoLinea();
     }

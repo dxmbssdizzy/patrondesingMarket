@@ -24,6 +24,14 @@ public final class Entrada {
         return 12.5;
     }
 
+    public boolean paqueteUrgente() {
+        return true;
+    }
+
+    public boolean paqueteFragil() {
+        return true;
+    }
+
     public String zonaTarifa() {
         return "centro";
     }

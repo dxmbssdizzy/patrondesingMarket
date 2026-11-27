@@ -22,7 +22,7 @@ Uso:
 
 import os
 from docx import Document
-from docx.shared import Pt, RGBColor
+from docx.shared import Pt, RGBColor, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
@@ -100,7 +100,21 @@ def agregar_portada(doc):
     r.font.size = Pt(13)
     r.font.color.rgb = GRIS
 
-    marcador_imagen(doc, "[ Espacio reservado para el logo de la universidad ]")
+    # Logo de la universidad: si el archivo existe en docs/, se incrusta;
+    # si no, se deja un marcador para que el equipo lo pegue a mano.
+    logo = None
+    for nombre in ("logo_universidad.png", "logo_universidad.jpg",
+                   "logo_universidad.jpeg"):
+        ruta = os.path.join(RAIZ, "docs", nombre)
+        if os.path.exists(ruta):
+            logo = ruta
+            break
+    if logo:
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.add_run().add_picture(logo, width=Inches(2.2))
+    else:
+        marcador_imagen(doc, "[ Espacio reservado para el logo de la universidad ]")
 
     doc.add_paragraph()
     p = doc.add_paragraph()
@@ -171,7 +185,7 @@ def agregar_diagrama(doc):
     doc.add_paragraph(
         "A continuación se presenta el diagrama de clases UML del proyecto "
         "TransExpress, que muestra las clases de infraestructura (Main, "
-        "Cliente, Entrada y Salida), el modelo de dominio y los 22 patrones "
+        "Cliente, Entrada y Salida), el modelo de dominio y los 23 patrones "
         "de diseño agrupados por familia, así como las relaciones entre ellos."
     )
     marcador_imagen(doc, "[ Espacio reservado para el diagrama UML del proyecto ]")
