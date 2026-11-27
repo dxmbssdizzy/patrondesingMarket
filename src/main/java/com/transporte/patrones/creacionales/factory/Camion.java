@@ -4,7 +4,7 @@ public final class Camion implements Vehiculo {
 
     @Override
     public String descripcion() {
-        return "Camión de carga pesada";
+        return "Camion de carga pesada";
     }
 
     @Override

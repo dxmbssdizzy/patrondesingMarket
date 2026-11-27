@@ -66,13 +66,13 @@ public final class Cliente {
     // Aqui arranca todo. Main llama a este metodo.
     public void ejecutar() {
         ConfiguracionEmpresa config = ConfiguracionEmpresa.getInstancia();
-        salida.titulo(config.getNombreEmpresa() + " — Simulación de un envío");
+        salida.titulo(config.getNombreEmpresa() + " - Simulacion de un envio");
 
         creacionales();
         estructurales();
         comportamiento();
 
-        salida.titulo("Fin de la simulación");
+        salida.titulo("Fin de la simulacion");
     }
 
     // ---------------------------------------------------------------------
@@ -114,7 +114,7 @@ public final class Cliente {
                 .agregarParada(bodega)
                 .agregarParada(cliente);
         PlantillaRuta copia = base.clonar();
-        copia.renombrar("Ruta del día");
+        copia.renombrar("Ruta del dia");
         salida.patron("Prototype", "Original: " + base);
         salida.patron("Prototype", "Clon:     " + copia);
 
@@ -141,10 +141,10 @@ public final class Cliente {
         FachadaReservas reservas = new FachadaReservas(distancia, tarifas);
         double costo1 = reservas.cotizar(bodega, cliente, zona);
         double costo2 = reservas.cotizar(bodega, cliente, zona); // la segunda sale de la cache
-        salida.patron("Facade", String.format("Cotización 1: %.2f | Cotización 2: %.2f",
+        salida.patron("Facade", String.format("Cotizacion 1: %.2f | Cotizacion 2: %.2f",
                 costo1, costo2));
         salida.patron("Proxy", "Consultas reales: " + tarifas.consultasReales()
-                + " | Servidas desde caché: " + tarifas.consultasEnCache());
+                + " | Servidas desde cache: " + tarifas.consultasEnCache());
 
         // Bridge. El tipo de envio y el medio van por separado.
         EnvioNacional envio = new EnvioNacional(new TransporteAereo());
@@ -152,7 +152,7 @@ public final class Cliente {
 
         // Composite. Una ruta hecha de tramos y de otras rutas.
         ComponenteRuta primeraMilla = new Tramo("Bodega", "Hub", 8.0);
-        RutaCompuesta ultimaMilla = new RutaCompuesta("Última milla")
+        RutaCompuesta ultimaMilla = new RutaCompuesta("Ultima milla")
                 .agregar(new Tramo("Hub", "Barrio", 5.0))
                 .agregar(new Tramo("Barrio", "Cliente", 2.0));
         RutaCompuesta rutaTotal = new RutaCompuesta("Ruta total")
@@ -196,7 +196,7 @@ public final class Cliente {
         validador.encadenar(new ValidadorDestino());
         String error = validador.validar(orden);
         salida.patron("Chain of Responsibility",
-                "Validación: " + (error == null ? "OK" : "ERROR -> " + error));
+                "Validacion: " + (error == null ? "OK" : "ERROR -> " + error));
 
         // Strategy. Elegimos como calcular la tarifa en el momento.
         for (EstrategiaTarifa estrategia : List.of(new TarifaPorDistancia(), new TarifaPorPeso())) {
@@ -217,7 +217,7 @@ public final class Cliente {
         panel.ejecutar(new AvanzarEnvioComando(paquete)); // pasa a ENTREGADO
         salida.patron("State", "Estado final: " + paquete.estadoActual());
         panel.deshacerUltimo(); // deshacemos usando Command y Memento
-        salida.patron("Command", "Deshacer última operación (Command + Memento)");
+        salida.patron("Command", "Deshacer ultima operacion (Command + Memento)");
         salida.patron("State", "Tras deshacer: " + paquete.estadoActual());
 
         // Iterator. Recorremos la flota sin saber como esta guardada por dentro.
@@ -241,14 +241,14 @@ public final class Cliente {
                 + entrada.mensajeRadio() + "\"");
         for (Conductor conductor : central.conductores()) {
             if (conductor != emisor) {
-                salida.patron("Mediator", conductor.getNombre() + " recibió: "
+                salida.patron("Mediator", conductor.getNombre() + " recibio: "
                         + conductor.mensajesRecibidos());
             }
         }
 
         // Template Method. Los pasos de la entrega van en un orden fijo.
         mostrarEntrega("Express", new EntregaExpress());
-        mostrarEntrega("Económica", new EntregaEconomica());
+        mostrarEntrega("Economica", new EntregaEconomica());
 
         // Visitor. Un visitante de facturacion recorre envios de distinto tipo.
         VisitanteFacturacion facturacion = new VisitanteFacturacion();
@@ -259,7 +259,7 @@ public final class Cliente {
         for (ElementoFacturable elemento : facturables) {
             total += elemento.aceptar(facturacion);
         }
-        salida.patron("Visitor", String.format("Facturación total: %.2f", total));
+        salida.patron("Visitor", String.format("Facturacion total: %.2f", total));
 
         salida.saltoLinea();
     }

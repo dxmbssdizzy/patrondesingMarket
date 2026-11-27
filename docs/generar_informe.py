@@ -128,15 +128,18 @@ def agregar_portada(doc):
     for _ in range(3):
         doc.add_paragraph()
 
-    for linea, size in [
-        (C.PORTADA["autor"], 13),
-        (C.PORTADA["codigo"], 12),
-        (C.PORTADA["correo"], 12),
-    ]:
-        p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run(linea)
-        r.font.size = Pt(size)
+    for i, autor in enumerate(C.PORTADA["autores"]):
+        if i > 0:
+            doc.add_paragraph()
+        for linea, size in [
+            (autor["nombre"], 13),
+            (autor["codigo"], 12),
+            (autor["correo"], 12),
+        ]:
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            r = p.add_run(linea)
+            r.font.size = Pt(size)
 
     doc.add_page_break()
 

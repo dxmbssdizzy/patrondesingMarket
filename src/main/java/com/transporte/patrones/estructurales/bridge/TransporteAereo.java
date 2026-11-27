@@ -4,6 +4,6 @@ public final class TransporteAereo implements MedioTransporte {
 
     @Override
     public String mover() {
-        return "por vía aérea";
+        return "por via aerea";
     }
 }

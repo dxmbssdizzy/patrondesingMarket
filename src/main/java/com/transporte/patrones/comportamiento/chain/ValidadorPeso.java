@@ -12,7 +12,7 @@ public final class ValidadorPeso extends ValidadorOrden {
             return "El peso debe ser mayor que cero";
         }
         if (orden.getPesoKg() > PESO_MAXIMO_KG) {
-            return "El peso supera el máximo permitido (" + PESO_MAXIMO_KG + " kg)";
+            return "El peso supera el maximo permitido (" + PESO_MAXIMO_KG + " kg)";
         }
         return null;
     }

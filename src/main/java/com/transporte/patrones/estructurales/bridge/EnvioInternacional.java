@@ -8,6 +8,6 @@ public final class EnvioInternacional extends Envio {
 
     @Override
     public String entregar() {
-        return "Envío internacional (con aduana) entregado " + medio.mover();
+        return "Envio internacional (con aduana) entregado " + medio.mover();
     }
 }

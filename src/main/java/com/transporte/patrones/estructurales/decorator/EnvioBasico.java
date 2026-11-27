@@ -16,6 +16,6 @@ public final class EnvioBasico implements ServicioEnvio {
 
     @Override
     public String descripcion() {
-        return "Envío básico";
+        return "Envio basico";
     }
 }

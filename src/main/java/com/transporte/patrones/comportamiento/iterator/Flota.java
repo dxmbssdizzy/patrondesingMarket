@@ -35,7 +35,7 @@ public final class Flota implements Iterable<String> {
         @Override
         public String next() {
             if (!hasNext()) {
-                throw new NoSuchElementException("No hay más unidades en la flota");
+                throw new NoSuchElementException("No hay mas unidades en la flota");
             }
             return unidades.get(indice++);
         }

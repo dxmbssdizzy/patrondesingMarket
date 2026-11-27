@@ -18,7 +18,7 @@ public final class NotificadorCliente implements ObservadorEnvio {
 
     @Override
     public void actualizar(String numeroEnvio, String nuevoEstado) {
-        salida.accept("(" + canal + ") Envío " + numeroEnvio
-                + " ahora está: " + nuevoEstado);
+        salida.accept("(" + canal + ") Envio " + numeroEnvio
+                + " ahora esta: " + nuevoEstado);
     }
 }

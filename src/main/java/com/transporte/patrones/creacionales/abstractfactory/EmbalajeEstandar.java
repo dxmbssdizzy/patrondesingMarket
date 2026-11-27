@@ -4,6 +4,6 @@ public final class EmbalajeEstandar implements Embalaje {
 
     @Override
     public String tipo() {
-        return "Caja de cartón estándar";
+        return "Caja de carton estandar";
     }
 }

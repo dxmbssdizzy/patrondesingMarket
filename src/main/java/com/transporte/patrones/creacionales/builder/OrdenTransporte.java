@@ -51,7 +51,7 @@ public final class OrdenTransporte {
     public String toString() {
         return String.format("Orden[%s: %s -> %s, %.1f kg%s%s]",
                 cliente, origen, destino, pesoKg,
-                fragil ? ", frágil" : "",
+                fragil ? ", fragil" : "",
                 urgente ? ", urgente" : "");
     }
 

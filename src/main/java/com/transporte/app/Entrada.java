@@ -17,7 +17,7 @@ public final class Entrada {
     }
 
     public String nombreCliente() {
-        return "Ana Pérez";
+        return "Ana Perez";
     }
 
     public double pesoPaqueteKg() {
@@ -37,7 +37,7 @@ public final class Entrada {
     }
 
     public java.util.List<String> unidadesFlota() {
-        return java.util.List.of("Moto AB-123", "Furgoneta CD-456", "Camión EF-789");
+        return java.util.List.of("Moto AB-123", "Furgoneta CD-456", "Camion EF-789");
     }
 
     public java.util.List<String> nombresConductores() {
@@ -45,6 +45,6 @@ public final class Entrada {
     }
 
     public String mensajeRadio() {
-        return "Tráfico en la autopista, tomen la ruta 2";
+        return "Trafico en la autopista, tomen la ruta 2";
     }
 }

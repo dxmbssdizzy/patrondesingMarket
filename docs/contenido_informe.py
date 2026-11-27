@@ -19,9 +19,18 @@ PORTADA = {
     "materia": "Modelos de Programación",
     "titulo": "Proyecto Final - TransExpress",
     "subtitulo": "Los 22 patrones de diseño GoF conviviendo en un mismo sistema",
-    "autor": "Juan Diego Charry Rodriguez",
-    "codigo": "20241020125",
-    "correo": "jdcharryr@udistrital.edu.co",
+    "autores": [
+        {
+            "nombre": "Juan Diego Charry Rodriguez",
+            "codigo": "20241020125",
+            "correo": "jdcharryr@udistrital.edu.co",
+        },
+        {
+            "nombre": "Fabian Andrés Farias Torrijos",
+            "codigo": "20241020062",
+            "correo": "fafariast@udistrital.edu.co",
+        },
+    ],
 }
 
 

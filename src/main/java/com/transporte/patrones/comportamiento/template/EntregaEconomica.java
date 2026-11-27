@@ -4,7 +4,7 @@ public final class EntregaEconomica extends ProcesoEntrega {
 
     @Override
     protected String recoger() {
-        return "Recogida agrupada al día siguiente.";
+        return "Recogida agrupada al dia siguiente.";
     }
 
     @Override

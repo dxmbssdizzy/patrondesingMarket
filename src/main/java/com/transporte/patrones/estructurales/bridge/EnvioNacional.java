@@ -8,6 +8,6 @@ public final class EnvioNacional extends Envio {
 
     @Override
     public String entregar() {
-        return "Envío nacional entregado " + medio.mover();
+        return "Envio nacional entregado " + medio.mover();
     }
 }
