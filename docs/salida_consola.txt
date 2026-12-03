@@ -1,0 +1,48 @@
+===== TransExpress - Simulacion de un envio =====
+
+--- Creacionales ---
+  [Singleton] Empresa: TransExpress | Moneda: USD
+  [Builder] Orden[Ana Perez: Bodega Central -> Casa del Cliente, 12.5 kg, fragil, urgente]
+  [Factory Method] Asignado: Moto de reparto urbano (20 kg)
+  [Abstract Factory] Servicio premium: Furgoneta de reparto + Caja reforzada con proteccion acolchada
+  [Prototype] Original: Ruta base [Bodega Central, Casa del Cliente]
+  [Prototype] Clon:     Ruta del dia [Bodega Central, Casa del Cliente]
+
+--- Estructurales ---
+  [Facade] Cotizacion 1: 85.29 | Cotizacion 2: 85.29
+  [Proxy] Consultas reales: 1 | Servidas desde cache: 1
+  [Bridge] Envio nacional entregado por via aerea
+  [Composite] Ruta total(Bodega->Hub + Ultima milla(Hub->Barrio + Barrio->Cliente)) = 15.0 km
+  [Decorator] Envio basico + seguro + entrega urgente = 27.00
+  [Flyweight] [AB-123] Mercedes Sprinter y [CD-456] Mercedes Sprinter
+  [Flyweight] Modelos distintos creados en memoria: 1
+
+--- Comportamiento ---
+  [Chain of Responsibility] Validacion: OK
+  [Strategy] Tarifa por distancia = 22.50
+  [Strategy] Tarifa por peso = 17.50
+  [State] Estado inicial: CREADO
+  [Observer] (SMS) Envio ENV-0001 ahora esta: EN_RUTA
+  [Observer] (Email) Envio ENV-0001 ahora esta: EN_RUTA
+  [Observer] (SMS) Envio ENV-0001 ahora esta: ENTREGADO
+  [Observer] (Email) Envio ENV-0001 ahora esta: ENTREGADO
+  [State] Estado final: ENTREGADO
+  [Command] Deshacer ultima operacion (Command + Memento)
+  [State] Tras deshacer: EN_RUTA
+  [Iterator] Flota: [Moto AB-123] [Furgoneta CD-456] [Camion EF-789]
+  [Mediator] Luis transmite: "Trafico en la autopista, tomen la ruta 2"
+  [Mediator] Marta recibio: [Trafico en la autopista, tomen la ruta 2]
+  [Mediator] Pedro recibio: [Trafico en la autopista, tomen la ruta 2]
+  [Template Method] Entrega Express:
+    Recogida prioritaria en 15 minutos.
+    Transporte directo sin paradas.
+    Entrega confirmada y firmada.
+  [Template Method] Entrega Economica:
+    Recogida agrupada al dia siguiente.
+    Transporte con paradas compartidas.
+    Entrega confirmada y firmada.
+  [Visitor] Facturacion total: 2472.50
+  [Interpreter] Regla (URGENTE Y FRAGIL) -> aplica recargo
+
+===== Fin de la simulacion =====
+
