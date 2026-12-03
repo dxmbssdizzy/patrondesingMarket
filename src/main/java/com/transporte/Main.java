@@ -18,7 +18,6 @@ public final class Main {
         Cliente cliente = new Cliente(entrada, salida);
         cliente.ejecutar();
 
-        // Ademas de la consola, abrimos la ventana de seguimiento de estado.
         Paquete paquete = new Paquete(entrada.numeroEnvio());
         SalidaGrafica salidaGrafica = new SalidaGrafica(paquete);
         salidaGrafica.mostrar();
