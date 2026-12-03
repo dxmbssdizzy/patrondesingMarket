@@ -25,6 +25,19 @@ mvn exec:java
 Al ejecutarlo verás la simulación de un envío de principio a fin, con una línea
 por patrón indicando dónde interviene (`[Builder]`, `[Observer]`, etc.).
 
+### Versión con ventana gráfica
+
+También hay una ventana sencilla para ver el cambio de estado de un envío en
+vivo, con botones para avanzar y retroceder. En una sola pantalla se ven cuatro
+patrones colaborando: **State** (cambia de estado), **Command** (cada botón es
+un comando), **Memento** (el comando guarda una foto para deshacer) y
+**Observer** (la ventana se entera del cambio porque está suscrita al paquete).
+
+```bash
+mvn compile
+mvn exec:java -Dexec.mainClass=com.transporte.MainVentana
+```
+
 ## Dónde vive cada patrón
 
 Cada patrón está en su propio paquete bajo
