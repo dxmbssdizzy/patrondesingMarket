@@ -33,6 +33,9 @@ patrones colaborando: **State** (cambia de estado), **Command** (cada botón es
 un comando), **Memento** (el comando guarda una foto para deshacer) y
 **Observer** (la ventana se entera del cambio porque está suscrita al paquete).
 
+La interfaz se arranca desde la capa `SalidaGrafica` (el equivalente gráfico de
+`Salida`), de modo que `MainVentana` solo la inicializa sin conocer Swing.
+
 ```bash
 mvn compile
 mvn exec:java -Dexec.mainClass=com.transporte.MainVentana
